@@ -83,8 +83,8 @@ export default function Container(props: ContainerProps) {
   const { children, ...customMeta } = props;
   const router = useRouter();
   const meta = {
-    title: "Wendo",
-    description: `Full-stack website developer and TypeScript enthusiast.`,
+    title: "Waleed Khalid — DevOps Engineer",
+    description: `DevOps | Cloud & Infrastructure | CI/CD | Docker | GitHub Actions | Automation | System Design`,
     image: "/assets/logo.webp",
     type: "website",
     ...customMeta,
@@ -121,19 +121,19 @@ export default function Container(props: ContainerProps) {
         <meta content={meta.description} name="description" />
         <meta
           property="og:url"
-          content={`https://www.wendoj.codes${router.asPath}`}
+          content={`https://waleed.dev${router.asPath}`}
         />
         <link
           rel="canonical"
-          href={`https://www.wendoj.codes${router.asPath}`}
+          href={`https://waleed.dev${router.asPath}`}
         />
         <meta property="og:type" content={meta.type} />
-        <meta property="og:site_name" content="WendoJ" />
+        <meta property="og:site_name" content="Waleed" />
         <meta property="og:description" content={meta.description} />
         <meta property="og:title" content={meta.title} />
         <meta property="og:image" content={meta.image} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:site" content="WendoJ" />
+        <meta name="twitter:site" content="Waleed" />
         <meta name="twitter:title" content={meta.title} />
         <meta name="twitter:description" content={meta.description} />
         <meta name="twitter:image" content={meta.image} />
@@ -164,18 +164,18 @@ export default function Container(props: ContainerProps) {
           </button>
         </div>
         <Link href="/">
-          <span className="text-lg font-semibold">wendo</span>
+          <span className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">waleed</span>
         </Link>
 
         {/* Desktop menu */}
-        <ul className={styles["desktop-nav"]}>
+        <ul className="hidden items-center space-x-8 sm:flex">
           {navLinks.map((link, i) => (
             <NavItem
               key={link.href}
               href={link.href}
               text={link.text}
               i={i}
-              className="text-base"
+              className="text-3xl font-bold hover:text-primary transition-all duration-300 hover:scale-105"
             />
           ))}
         </ul>
@@ -191,11 +191,11 @@ export default function Container(props: ContainerProps) {
               transition={{ duration: 1, type: "spring", bounce: 0.25 }}
             >
               {/* Expandable menu */}
-              <div className="flex h-20 max-h-20 min-h-[60px] w-full items-center justify-between border-b pl-[22px] pr-1">
-                <span className="text-base font-medium lowercase">Menu</span>
+              <div className="flex h-24 max-h-24 min-h-[80px] w-full items-center justify-between border-b pl-8 pr-4">
+                <span className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">MENU</span>
                 <button
                   onClick={() => setIsOpen(!isOpen)}
-                  className={styles.burger}
+                  className="relative h-10 w-10 border-0 bg-transparent transition-opacity duration-300"
                   aria-controls="mobile-menu"
                   aria-expanded="false"
                 >
@@ -205,14 +205,14 @@ export default function Container(props: ContainerProps) {
               </div>
               <div className="flex h-full flex-col items-start justify-between overflow-y-auto">
                 {/* Links */}
-                <ul className="flex min-h-fit w-full flex-col items-start space-y-6 px-[22px] py-[58px]">
+                <ul className="flex min-h-fit w-full flex-col items-start space-y-8 px-[22px] py-[58px]">
                   {navLinks.map((link, i) => (
                     <button key={link.href} onClick={() => setIsOpen(false)}>
                       <NavItem
                         href={link.href}
                         text={link.text}
                         i={i}
-                        className="text-xl"
+                        className="text-3xl font-medium hover:text-primary transition-colors duration-300"
                       />
                     </button>
                   ))}
@@ -221,7 +221,7 @@ export default function Container(props: ContainerProps) {
                 {/* Footer */}
                 <div className="flex min-h-fit w-full flex-col space-y-8 px-[22px] py-10">
                   <span className="text-sm text-muted-foreground">
-                    © {new Date().getFullYear()} wendo. All rights reserved.
+                    © {new Date().getFullYear()} Waleed. All rights reserved.
                   </span>
                 </div>
               </div>

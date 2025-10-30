@@ -25,7 +25,7 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 import VanillaTilt from "vanilla-tilt";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
 const aboutStats = [
   { label: "Years of experience", value: "3+" },
@@ -33,78 +33,238 @@ const aboutStats = [
   { label: "Companies worked with", value: "15+" },
 ];
 
-const projects = [
+interface Project {
+  title: string;
+  description: string;
+  media: Array<{
+    type: 'video' | 'image';
+    src: string;
+    alt?: string;
+  }>;
+  href: string;
+  tags: string[];
+}
+
+const projects: Project[] = [
   {
-    title: "Unqueue",
-    description: "E-commerce platform for selling digital products",
-    image: "/assets/unqueue.webm",
-    href: "https://unqueue.shop/",
+    title: "mulhem — Arabic Sentiment Analysis",
+    description: "AI-powered sentiment analysis platform. Role: CI/CD, backend, teamwork (2025)",
+    media: [
+      { type: 'video', src: "/assets/portfolio.webm" },
+      { type: 'image', src: "/assets/project1-1.jpg", alt: "Dashboard view" },
+      { type: 'image', src: "/assets/project1-2.jpg", alt: "Analysis results" },
+      { type: 'image', src: "/assets/project1-3.jpg", alt: "User interface" },
+    ],
+    href: "https://github.com/w1qx",
+    tags: ["Docker", "CI/CD", "NLP", "Python"],
   },
   {
-    title: "InfiniteVPS",
-    description: "High performance VPS hosting solution",
-    image: "/assets/infinitevps.webm",
-    href: "#",
+    title: "Al-Bayan Institutes Platform",
+    description: "All-in-one academic system. Role: DevOps, CI/CD, Agile (2025)",
+    media: [
+      { type: 'video', src: "/assets/portfolio.webm" },
+      { type: 'image', src: "/assets/project2-1.jpg", alt: "Dashboard view" },
+      { type: 'image', src: "/assets/project2-2.jpg", alt: "Analytics" },
+      { type: 'image', src: "/assets/project2-3.jpg", alt: "Mobile view" },
+    ],
+    href: "https://github.com/w1qx",
+    tags: ["Kubernetes", "Terraform", "AWS", "React"],
   },
   {
-    title: "TranslateBot",
-    description: "Powerful Multilingual Translation Bot for Discord",
-    image: "/assets/translate_bot.webm",
-    href: "https://translatebot.app/",
+    title: "moqen — Hanafi Fiqh Knowledge Base",
+    description: "Production web platform. Role: DevOps, env, Nginx, CI/CD (2025)",
+    media: [
+      { type: 'video', src: "/assets/portfolio.webm" },
+      { type: 'image', src: "/assets/project3-1.jpg", alt: "Homepage" },
+      { type: 'image', src: "/assets/project3-2.jpg", alt: "Search results" },
+      { type: 'image', src: "/assets/project3-3.jpg", alt: "Content view" },
+    ],
+    href: "https://github.com/w1qx",
+    tags: ["Nginx", "Docker", "CI/CD", "Node.js"],
   },
   {
-    title: "Wrona",
-    description: "Robotics-focused technology company",
-    image: "/assets/wrona.jpeg",
-    href: "https://www.wrona.com/",
-  },
-  {
-    title: "This website",
-    description: "My personal website",
-    image: "/assets/portfolio.webm",
-    href: "https://github.com/wendoj/portfolio",
+    title: "pageFolio",
+    description: "Dynamic landing page builder with API-driven updates. Role: DevOps, env, Nginx (2025)",
+    media: [
+      { type: 'video', src: "/assets/portfolio.webm" },
+      { type: 'image', src: "/assets/project4-1.jpg", alt: "Editor view" },
+      { type: 'image', src: "/assets/project4-2.jpg", alt: "Templates" },
+      { type: 'image', src: "/assets/project4-3.jpg", alt: "Preview mode" },
+    ],
+    href: "https://github.com/w1qx",
+    tags: ["Next.js", "TypeScript", "Tailwind", "Vercel"],
   },
 ];
 
 const services = [
   {
-    service: "Frontend Development",
+    service: "CI/CD Pipelines",
     description:
-      "Creating stellar user interfaces and web experiences using the latest technologies.",
+      "Designing automated build, test, and deploy workflows with GitHub Actions and modern tooling.",
     icon: Code2,
   },
   {
-    service: "UX Design",
+    service: "Containers & Orchestration",
     description:
-      "Building intuitive, user-centric designs that drive engagement and conversion.",
+      "Docker-based workflows, fundamentals of Kubernetes, and efficient container lifecycle management.",
     icon: Frame,
   },
   {
-    service: "SEO Optimization",
+    service: "Reverse Proxy & Edge",
     description:
-      "Enhancing your website's visibility in search engines for increased organic traffic.",
+      "Nginx configuration, SSL, routing, and performance-focused reverse proxy setups.",
     icon: SearchCheck,
   },
   {
-    service: "Responsive Design",
+    service: "Cloud & IaC",
     description:
-      "Designing websites that look and perform equally well on all devices and screen sizes.",
+      "Cloud fundamentals (AWS/Azure) and Infrastructure as Code with Terraform for reproducible infra.",
     icon: MonitorSmartphone,
   },
   {
-    service: "Backend Development",
+    service: "Observability & Reliability",
     description:
-      "Developing robust, scalable server-side logic for a wide range of web applications.",
+      "Metrics, logs, dashboards, and reliability practices for production-ready systems.",
     icon: Eye,
   },
 ];
+
+// Project Modal Component
+const ProjectModal = ({ project, isOpen, onClose }: { project: Project | null, isOpen: boolean, onClose: () => void }) => {
+  const [currentMediaIndex, setCurrentMediaIndex] = useState(0);
+
+  if (!isOpen || !project) return null;
+
+  const currentMedia = project.media[currentMediaIndex] ?? project.media[0];
+  if (!currentMedia) return null;
+
+  return (
+    <motion.div 
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      onClick={onClose}
+    >
+      <motion.div 
+        className="relative bg-background rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+        initial={{ scale: 0.9, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        exit={{ scale: 0.9, opacity: 0 }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Close Button */}
+        <button 
+          onClick={onClose}
+          className="absolute right-4 top-4 z-10 rounded-full p-2 hover:bg-muted transition-colors"
+          aria-label="Close"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        {/* Media Carousel */}
+        <div className="relative aspect-video bg-muted/20">
+          {currentMedia.type === 'video' ? (
+            <video
+              src={currentMedia.src}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <Image
+              src={currentMedia.src}
+              alt={currentMedia.alt || project.title}
+              fill
+              className="object-contain"
+            />
+          )}
+
+          {/* Navigation Arrows */}
+          {project.media.length > 1 && (
+            <>
+              <button 
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setCurrentMediaIndex(prev => (prev - 1 + project.media.length) % project.media.length);
+                }}
+                className="absolute left-4 top-1/2 -translate-y-1/2 bg-background/80 hover:bg-background rounded-full p-2 shadow-lg transition-all"
+                aria-label="Previous media"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <button 
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setCurrentMediaIndex(prev => (prev + 1) % project.media.length);
+                }}
+                className="absolute right-4 top-1/2 -translate-y-1/2 bg-background/80 hover:bg-background rounded-full p-2 shadow-lg transition-all"
+                aria-label="Next media"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </>
+          )}
+
+          {/* Dots Indicator */}
+          {project.media.length > 1 && (
+            <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2">
+              {project.media.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setCurrentMediaIndex(index);
+                  }}
+                  className={`w-2 h-2 rounded-full transition-all ${currentMediaIndex === index ? 'bg-primary w-6' : 'bg-muted-foreground/50'}`}
+                  aria-label={`Go to media ${index + 1}`}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Project Info */}
+        <div className="p-6">
+          <h3 className="text-2xl font-bold mb-2">{project.title}</h3>
+          <div className="flex flex-wrap gap-2 mb-4">
+            {project.tags.map((tag, i) => (
+              <span 
+                key={i}
+                className="text-xs px-2 py-1 bg-muted rounded-full text-muted-foreground"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+          <p className="text-muted-foreground mb-6">{project.description}</p>
+          <Button asChild>
+            <Link href={project.href} target="_blank" rel="noopener noreferrer">
+              View on GitHub <ChevronRight className="ml-1 h-4 w-4" />
+            </Link>
+          </Button>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+};
 
 export default function Home() {
   const refScrollContainer = useRef(null);
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
   const [carouselApi, setCarouselApi] = useState<CarouselApi | null>(null);
   const [current, setCurrent] = useState<number>(0);
-  const [count, setCount] = useState<number>(0);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [count] = useState(projects.length);
 
   // handle scroll
   useEffect(() => {
@@ -181,18 +341,18 @@ export default function Home() {
         <section
           id="home"
           data-scroll-section
-          className="mt-40 flex w-full flex-col items-center xl:mt-0 xl:min-h-screen xl:flex-row xl:justify-between"
+          className="mt-32 flex w-full flex-col items-center justify-center py-20"
         >
-          <div className={styles.intro}>
+          <div className="w-full max-w-4xl px-4">
             <div
               data-scroll
               data-scroll-direction="horizontal"
               data-scroll-speed=".09"
               className="flex flex-row items-center space-x-1.5"
             >
-              <span className={styles.pill}>next.js</span>
-              <span className={styles.pill}>tailwindcss</span>
-              <span className={styles.pill}>typescript</span>
+              <span className={styles.pill}>devops</span>
+              <span className={styles.pill}>docker</span>
+              <span className={styles.pill}>ci/cd</span>
             </div>
             <div>
               <h1
@@ -201,22 +361,26 @@ export default function Home() {
                 data-scroll-speed=".06"
                 data-scroll-direction="horizontal"
               >
-                <span className="text-6xl tracking-tighter text-foreground 2xl:text-8xl">
+                <span className="text-7xl tracking-tighter text-foreground 2xl:text-9xl">
                   Hello, I&apos;m
                   <br />
                 </span>
-                <span className="clash-grotesk text-gradient text-6xl 2xl:text-8xl">
-                  WendoJ.
+                <span className="clash-grotesk text-gradient drop-shadow-[0_0_2rem_rgba(120,120,255,0.35)] text-7xl 2xl:text-9xl">
+                  Waleed Khalid.
                 </span>
               </h1>
               <p
                 data-scroll
                 data-scroll-enable-touch-speed
                 data-scroll-speed=".06"
-                className="mt-1 max-w-lg tracking-tight text-muted-foreground 2xl:text-xl"
+                className="mt-2 max-w-2xl tracking-tight text-lg 2xl:text-2xl"
               >
-                An experienced full-stack website developer with a passion for
-                crafting unique digital experiences.
+                <span className="text-muted-foreground">
+                  DevOps Engineer | Cloud & Infrastructure | CI/CD | Docker | GitHub Actions | Automation | System Design.
+                </span>
+                <span className="mt-2 block bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent animate-text">
+                  I love turning <span className="text-primary/90">messy deployments</span> into <span className="text-secondary/90">smooth</span>, <span className="text-primary/80">observable</span> and <span className="text-secondary/80">scalable</span> systems.
+                </span>
               </p>
             </div>
             <span
@@ -225,7 +389,7 @@ export default function Home() {
               data-scroll-speed=".06"
               className="flex flex-row items-center space-x-1.5 pt-6"
             >
-              <Link href="mailto:wendoj@proton.me" passHref>
+              <Link href="https://www.linkedin.com/in/waleedkgm/" target="_blank" passHref>
                 <Button>
                   Get in touch <ChevronRight className="ml-1 h-4 w-4" />
                 </Button>
@@ -268,20 +432,18 @@ export default function Home() {
             data-scroll-position="top"
             className="my-14 flex max-w-6xl flex-col justify-start space-y-10"
           >
-            <h2 className="py-16  pb-2 text-3xl font-light leading-normal tracking-tighter text-foreground xl:text-[40px]">
-              I&apos;m an experienced full-stack developer proficient in{" "}
+            <h2 className="py-16 pb-2 text-4xl font-light leading-normal tracking-tighter text-foreground xl:text-5xl">
+              I&apos;m a DevOps Engineer proficient in{" "}
               <Link
-                href="https://create.t3.gg/"
+                href="https://github.com/w1qx"
                 target="_blank"
                 className="underline"
               >
-                TypeScript, Tailwind, and Next.js
+                Docker, CI/CD, and Cloud Infrastructure
               </Link>{" "}
-              since 2021. My experience spans from startups to mid-sized
-              companies, where I&apos;ve been instrumental in the entire product
-              design process; from ideation and wireframing, through
-              prototyping, to the delivery of the final product, all while
-              efficiently collaborating with cross-functional teams.
+              with a focus on automation, observability, and reliability. I enjoy
+              building pipelines, containerized workflows, and scalable infra — and
+              collaborating closely with teams to ship faster, safer.
             </h2>
             <div className="grid grid-cols-2 gap-8 xl:grid-cols-3">
               {aboutStats.map((stat) => (
@@ -302,7 +464,18 @@ export default function Home() {
         </section>
 
         {/* Projects */}
-        <section id="projects" data-scroll-section>
+        <section id="projects" data-scroll-section className="relative">
+          {/* Project Modal */}
+          <AnimatePresence>
+            {selectedProject && (
+              <ProjectModal 
+                project={selectedProject} 
+                isOpen={!!selectedProject} 
+                onClose={() => setSelectedProject(null)} 
+              />
+            )}
+          </AnimatePresence>
+          
           {/* Gradient */}
           <div className="relative isolate -z-10">
             <div
@@ -319,64 +492,183 @@ export default function Home() {
             </div>
           </div>
           <div data-scroll data-scroll-speed=".4" className="my-64">
-            <span className="text-gradient clash-grotesk text-sm font-semibold tracking-tighter">
+            <span className="text-gradient clash-grotesk text-base font-semibold tracking-tighter">
               ✨ Projects
             </span>
-            <h2 className="mt-3 text-4xl font-semibold tracking-tight tracking-tighter xl:text-6xl">
-              Streamlined digital experiences.
+            <h2 className="mt-3 text-5xl font-semibold tracking-tight tracking-tighter xl:text-7xl">
+              Reliable delivery, real products.
             </h2>
-            <p className="mt-1.5 text-base tracking-tight text-muted-foreground xl:text-lg">
-              I&apos;ve worked on a variety of projects, from small websites to
-              large-scale web applications. Here are some of my favorites:
+            <p className="mt-1.5 text-base tracking-tight text-muted-foreground xl:text-xl">
+              Selected DevOps contributions across real products:
             </p>
 
-            {/* Carousel */}
+            {/* Enhanced Projects Grid */}
             <div className="mt-14">
-              <Carousel setApi={setCarouselApi} className="w-full">
-                <CarouselContent>
-                  {projects.map((project) => (
-                    <CarouselItem key={project.title} className="md:basis-1/2">
-                      <Card id="tilt">
-                        <CardHeader className="p-0">
-                          <Link href={project.href} target="_blank" passHref>
-                            {project.image.endsWith(".webm") ? (
-                              <video
-                                src={project.image}
-                                autoPlay
-                                loop
-                                muted
-                                className="aspect-video h-full w-full rounded-t-md bg-primary object-cover"
-                              />
-                            ) : (
-                              <Image
-                                src={project.image}
-                                alt={project.title}
-                                width={600}
-                                height={300}
-                                quality={100}
-                                className="aspect-video h-full w-full rounded-t-md bg-primary object-cover"
-                              />
-                            )}
+              <div 
+                className="flex gap-8 pb-8 overflow-x-auto snap-x snap-mandatory scrollbar-hide"
+                style={{
+                  scrollbarWidth: 'none',
+                  msOverflowStyle: 'none',
+                }}
+              >
+                <AnimatePresence>
+                  {projects.map((project, index) => (
+                    <motion.div 
+                      key={project.title}
+                      className="flex-shrink-0 w-[85vw] sm:w-[70vw] md:w-[50vw] lg:w-[40vw] xl:w-[35vw] snap-center"
+                      initial={{ opacity: 0, x: 100 }}
+                      whileInView={{ 
+                        opacity: 1, 
+                        x: 0,
+                        transition: { 
+                          duration: 0.6,
+                          delay: index * 0.1,
+                          ease: [0.16, 1, 0.3, 1]
+                        }
+                      }}
+                      viewport={{ once: true, margin: "-20% 0% -20% 0%" }}
+                      whileHover={{ 
+                        y: -5,
+                        transition: { 
+                          duration: 0.3,
+                          ease: "easeOut"
+                        }
+                      }}
+                    >
+                      <Card className="h-full flex flex-col overflow-hidden group transition-all duration-300 hover:shadow-lg hover:shadow-primary/10">
+                        <CardHeader className="p-0 relative">
+                          <Link href={project.href} target="_blank" rel="noopener noreferrer">
+                            <div className="relative aspect-video overflow-hidden">
+                              {project.media[0]?.type === 'video' ? (
+                                <>
+                                  <video
+                                    src={project.media[0]?.src}
+                                    autoPlay
+                                    loop
+                                    muted
+                                    playsInline
+                                    className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
+                                  />
+                                  <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                                </>
+                              ) : (
+                                <>
+                                  <Image
+                                    src={project.media[0]?.src || ''}
+                                    alt={project.media[0]?.alt || project.title}
+                                    fill
+                                    className="object-cover transition-all duration-500 group-hover:scale-105"
+                                  />
+                                  <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                                </>
+                              )}
+                              <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/20 to-transparent" />
+                              {project.media.length > 1 && (
+                                <div className="absolute bottom-2 right-2 bg-background/80 text-xs px-2 py-1 rounded-md flex items-center">
+                                  <span>{project.media.length} media</span>
+                                  <ChevronRight className="h-3 w-3 ml-1" />
+                                </div>
+                              )}
+                            </div>
                           </Link>
                         </CardHeader>
-                        <CardContent className="absolute bottom-0 w-full bg-background/50 backdrop-blur">
-                          <CardTitle className="border-t border-white/5 p-4 text-base font-normal tracking-tighter">
+                        <CardContent className="p-6 flex-1 flex flex-col">
+                          <h3 className="text-xl font-semibold mb-2 group-hover:text-primary transition-colors duration-300">
+                            {project.title}
+                          </h3>
+                          <div className="flex flex-wrap gap-2 mb-4">
+                            {project.tags?.map((tag, i) => (
+                              <motion.span 
+                                key={tag}
+                                initial={{ opacity: 0, y: 5 }}
+                                animate={{ 
+                                  opacity: 1, 
+                                  y: 0,
+                                  transition: { 
+                                    delay: 0.3 + (i * 0.05),
+                                    duration: 0.3
+                                  }
+                                }}
+                                className="text-xs px-2 py-1 bg-muted rounded-full text-muted-foreground inline-block"
+                              >
+                                {tag}
+                              </motion.span>
+                            ))}
+                          </div>
+                          <motion.p 
+                            className="text-muted-foreground mt-auto"
+                            initial={{ opacity: 0 }}
+                            whileInView={{ 
+                              opacity: 1,
+                              transition: { 
+                                delay: 0.2,
+                                duration: 0.5 
+                              }
+                            }}
+                            viewport={{ once: true }}
+                          >
                             {project.description}
-                          </CardTitle>
+                          </motion.p>
+                          <motion.div
+                            initial={{ opacity: 0, y: 10 }}
+                            whileInView={{ 
+                              opacity: 1, 
+                              y: 0,
+                              transition: { 
+                                delay: 0.4,
+                                duration: 0.4 
+                              }
+                            }}
+                            viewport={{ once: true }}
+                            className="mt-4"
+                          >
+                            <Button 
+                              variant="ghost" 
+                              className="group-hover:bg-primary/10 group-hover:text-primary px-0 transition-all duration-300" 
+                              onClick={(e) => {
+                                e.preventDefault();
+                                setSelectedProject(project);
+                              }}
+                            >
+                              View Project 
+                              <ChevronRight className="ml-1 h-4 w-4 transition-all duration-300 group-hover:translate-x-1" />
+                            </Button>
+                          </motion.div>
                         </CardContent>
                       </Card>
-                    </CarouselItem>
+                    </motion.div>
                   ))}
-                </CarouselContent>
-                <CarouselPrevious />
-                <CarouselNext />
-              </Carousel>
-              <div className="py-2 text-center text-sm text-muted-foreground">
-                <span className="font-semibold">
-                  {current} / {count}
-                </span>{" "}
-                projects
+                </AnimatePresence>
               </div>
+              <motion.div 
+                className="pt-8 text-center"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ 
+                  opacity: 1, 
+                  y: 0,
+                  transition: { 
+                    delay: 0.3,
+                    duration: 0.5 
+                  }
+                }}
+                viewport={{ once: true }}
+              >
+                <p className="text-sm text-muted-foreground inline-flex items-center">
+                  <span className="mr-2">Scroll to explore</span>
+                  <motion.span
+                    animate={{
+                      x: [0, 8, 0],
+                    }}
+                    transition={{
+                      repeat: Infinity,
+                      duration: 1.5,
+                      ease: "easeInOut"
+                    }}
+                  >
+                    →
+                  </motion.span>
+                </p>
+              </motion.div>
             </div>
           </div>
         </section>
@@ -400,7 +692,7 @@ export default function Home() {
               className="grid items-center gap-1.5 md:grid-cols-2 xl:grid-cols-3"
             >
               <div className="flex flex-col py-6 xl:p-6">
-                <h2 className="text-4xl font-medium tracking-tight">
+                <h2 className="text-6xl font-medium tracking-tight">
                   Need more info?
                   <br />
                   <span className="text-gradient clash-grotesk tracking-normal">
@@ -408,7 +700,7 @@ export default function Home() {
                   </span>
                 </h2>
                 <p className="mt-2 tracking-tighter text-secondary-foreground">
-                  Here are some of the services I offer. If you have any
+                  Here are some of the DevOps services I offer. If you have any
                   questions, feel free to reach out.
                 </p>
               </div>
@@ -438,15 +730,14 @@ export default function Home() {
             data-scroll-position="top"
             className="flex flex-col items-center justify-center rounded-lg bg-gradient-to-br from-primary/[6.5%] to-white/5 px-8 py-16 text-center xl:py-24"
           >
-            <h2 className="text-4xl font-medium tracking-tighter xl:text-6xl">
+            <h2 className="text-5xl font-medium tracking-tighter xl:text-7xl">
               Let&apos;s work{" "}
               <span className="text-gradient clash-grotesk">together.</span>
             </h2>
-            <p className="mt-1.5 text-base tracking-tight text-muted-foreground xl:text-lg">
-              I&apos;m currently available for freelance work and open to
-              discussing new projects.
+            <p className="mt-1.5 text-base tracking-tight text-muted-foreground xl:text-xl">
+              Have a role or project where DevOps can accelerate delivery? I’d love to help.
             </p>
-            <Link href="mailto:wendoj@proton.me" passHref>
+            <Link href="https://www.linkedin.com/in/waleedkgm/" target="_blank" passHref>
               <Button className="mt-6">Get in touch</Button>
             </Link>
           </div>

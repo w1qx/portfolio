@@ -24,6 +24,7 @@ const slideUp = {
 };
 
 const words = [
+  "سلام",
   "Hello",
   "Bonjour",
   "Ciao",
