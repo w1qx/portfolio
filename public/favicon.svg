@@ -1,0 +1,26 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="64" height="64" rx="12" fill="#0B0B14"/>
+
+  <!-- Gradients -->
+  <defs>
+    <linearGradient id="grad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7B82FE"/>
+      <stop offset="50%" stop-color="#9B8AFE"/>
+      <stop offset="100%" stop-color="#7B82FE"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Badge (to match header badge style) -->
+  <rect x="12" y="14" width="40" height="36" rx="8" fill="#0F1020" stroke="#7B82FE" stroke-opacity="0.35"/>
+
+  <!-- Mark: < W /> to match the header logo -->
+  <g font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial" dominant-baseline="middle" text-anchor="middle">
+    <!-- Left bracket -->
+    <text x="22" y="32" font-size="18" font-weight="800" fill="#7B82FE">&lt;</text>
+    <!-- Gradient W -->
+    <text x="32" y="34" font-size="22" font-weight="900" fill="url(#grad)">W</text>
+    <!-- Right bracket -->
+    <text x="42" y="32" font-size="18" font-weight="800" fill="#7B82FE">/&gt;</text>
+  </g>
+</svg>

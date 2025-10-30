@@ -139,6 +139,8 @@ export default function Container(props: ContainerProps) {
         <meta name="twitter:image" content={meta.image} />
         <link rel="manifest" href="/manifest.json" />
         <link rel="apple-touch-icon" href="/icon-192x192.png" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="alternate icon" href="/favicon.ico" />
       </Head>
       <nav
         className={cn(
@@ -163,8 +165,30 @@ export default function Container(props: ContainerProps) {
             <CrossIcon data-hide={!isOpen} />
           </button>
         </div>
-        <Link href="/">
-          <span className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">waleed</span>
+        <Link href="/" className="flex items-center space-x-2 group">
+          <div className="relative">
+            {/* Glowing background effect */}
+            <div className="absolute -inset-1 bg-gradient-to-r from-primary via-secondary to-primary rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-500"></div>
+            {/* Logo badge */}
+            <div className="relative px-3 py-2 bg-background border border-primary/20 rounded-lg group-hover:border-primary/50 transition-all duration-300">
+              <div className="flex items-center space-x-2">
+                {/* Animated brackets */}
+                <span className="text-primary text-xl font-bold group-hover:-translate-x-0.5 transition-transform duration-300">&lt;</span>
+                <span className="text-2xl font-black bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent tracking-tighter">
+                  W
+                </span>
+                <span className="text-primary text-xl font-bold group-hover:translate-x-0.5 transition-transform duration-300">/&gt;</span>
+              </div>
+            </div>
+          </div>
+          <div className="flex flex-col leading-tight">
+            <span className="text-lg font-bold text-foreground tracking-tight">
+              WALEED
+            </span>
+            <span className="text-[9px] font-semibold text-primary tracking-wider uppercase">
+              DevOps Engineer
+            </span>
+          </div>
         </Link>
 
         {/* Desktop menu */}
