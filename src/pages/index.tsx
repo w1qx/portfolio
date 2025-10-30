@@ -66,7 +66,7 @@ const projects: Project[] = [
     title: "mulhem — Arabic Sentiment Analysis",
     description: "AI-powered sentiment analysis platform. Role: CI/CD, backend, teamwork (2025)",
     media: [
-      { type: 'video', src: "/assets/portfolio.webm" },
+      { type: 'video', src: "/assets/mulhem.mov" },
       { type: 'image', src: "/assets/project1-1.jpg", alt: "Dashboard view" },
       { type: 'image', src: "/assets/project1-2.jpg", alt: "Analysis results" },
       { type: 'image', src: "/assets/project1-3.jpg", alt: "User interface" },
@@ -78,7 +78,7 @@ const projects: Project[] = [
     title: "Al-Bayan Institutes Platform",
     description: "All-in-one academic system. Role: DevOps, CI/CD, Agile (2025)",
     media: [
-      { type: 'video', src: "/assets/portfolio.webm" },
+      { type: 'video', src: "/assets/albayan.mov" },
       { type: 'image', src: "/assets/project2-1.jpg", alt: "Dashboard view" },
       { type: 'image', src: "/assets/project2-2.jpg", alt: "Analytics" },
       { type: 'image', src: "/assets/project2-3.jpg", alt: "Mobile view" },
