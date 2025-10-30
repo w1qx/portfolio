@@ -28,6 +28,7 @@ import VanillaTilt from "vanilla-tilt";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaDocker, FaGithub, FaAws, FaJenkins } from "react-icons/fa";
 import { SiKubernetes, SiTerraform, SiPrometheus, SiGrafana, SiLinux, SiNginx } from "react-icons/si";
+ 
 
 const aboutStats = [
   { label: "Years of experience", value: "3+" },
@@ -280,6 +281,7 @@ export default function Home() {
   const [current, setCurrent] = useState<number>(0);
   const [count, setCount] = useState<number>(0);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  
 
   // handle scroll
   useEffect(() => {
