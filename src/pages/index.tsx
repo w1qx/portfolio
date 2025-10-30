@@ -26,11 +26,26 @@ import {
 } from "@/components/ui/carousel";
 import VanillaTilt from "vanilla-tilt";
 import { motion, AnimatePresence } from "framer-motion";
+import { FaDocker, FaGithub, FaAws, FaJenkins } from "react-icons/fa";
+import { SiKubernetes, SiTerraform, SiPrometheus, SiGrafana, SiLinux, SiNginx } from "react-icons/si";
 
 const aboutStats = [
   { label: "Years of experience", value: "3+" },
   { label: "Technologies mastered", value: "5+" },
   { label: "Companies worked with", value: "15+" },
+];
+
+const techStack = [
+  { name: "Docker", icon: FaDocker, color: "#2496ED" },
+  { name: "Kubernetes", icon: SiKubernetes, color: "#326CE5" },
+  { name: "GitHub Actions", icon: FaGithub, color: "#2088FF" },
+  { name: "AWS", icon: FaAws, color: "#FF9900" },
+  { name: "Terraform", icon: SiTerraform, color: "#7B42BC" },
+  { name: "Jenkins", icon: FaJenkins, color: "#D24939" },
+  { name: "Prometheus", icon: SiPrometheus, color: "#E6522C" },
+  { name: "Grafana", icon: SiGrafana, color: "#F46800" },
+  { name: "Linux", icon: SiLinux, color: "#FCC624" },
+  { name: "Nginx", icon: SiNginx, color: "#009639" },
 ];
 
 interface Project {
@@ -445,6 +460,33 @@ export default function Home() {
               building pipelines, containerized workflows, and scalable infra — and
               collaborating closely with teams to ship faster, safer.
             </h2>
+            
+            {/* Tech Stack */}
+            <div className="w-full">
+              <h3 className="mb-8 text-center text-2xl font-semibold text-foreground xl:text-3xl">
+                Tech Stack & Tools
+              </h3>
+              <div className="grid grid-cols-3 gap-6 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:gap-8">
+                {techStack.map((tech) => {
+                  const Icon = tech.icon;
+                  return (
+                    <div
+                      key={tech.name}
+                      className="group flex flex-col items-center justify-center rounded-xl border border-input bg-background/50 p-6 backdrop-blur transition-all duration-300 hover:scale-110 hover:border-primary hover:bg-primary/5 hover:shadow-lg"
+                    >
+                      <Icon 
+                        className="h-12 w-12 transition-all duration-300 group-hover:scale-110" 
+                        style={{ color: tech.color }}
+                      />
+                      <span className="mt-3 text-xs font-medium text-muted-foreground transition-colors duration-300 group-hover:text-foreground">
+                        {tech.name}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
             <div className="grid w-full grid-cols-1 gap-12 sm:grid-cols-2 xl:grid-cols-3">
               {aboutStats.map((stat) => (
                 <div
