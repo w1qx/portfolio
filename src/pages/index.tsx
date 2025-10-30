@@ -259,12 +259,12 @@ const ProjectModal = ({ project, isOpen, onClose }: { project: Project | null, i
 };
 
 export default function Home() {
-  const refScrollContainer = useRef(null);
+  const refScrollContainer = useRef<HTMLDivElement>(null);
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
   const [carouselApi, setCarouselApi] = useState<CarouselApi | null>(null);
   const [current, setCurrent] = useState<number>(0);
+  const [count, setCount] = useState<number>(0);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [count] = useState(projects.length);
 
   // handle scroll
   useEffect(() => {
@@ -416,7 +416,7 @@ export default function Home() {
             data-scroll
             data-scroll-speed="-.01"
             id={styles["canvas-container"]}
-            className="mt-14 h-full w-full xl:mt-0"
+            className="mt-32 h-full w-full xl:mt-32"
           >
             <Suspense fallback={<span>Loading...</span>}>
               <Spline scene="/assets/scene.splinecode" />
@@ -430,9 +430,9 @@ export default function Home() {
             data-scroll
             data-scroll-speed=".4"
             data-scroll-position="top"
-            className="my-14 flex max-w-6xl flex-col justify-start space-y-10"
+            className="my-14 mx-auto flex max-w-6xl flex-col items-center justify-center space-y-12 px-4"
           >
-            <h2 className="py-16 pb-2 text-4xl font-light leading-normal tracking-tighter text-foreground xl:text-5xl">
+            <h2 className="py-16 pb-2 text-center text-4xl font-light leading-relaxed tracking-tight text-foreground xl:text-5xl xl:leading-relaxed">
               I&apos;m a DevOps Engineer proficient in{" "}
               <Link
                 href="https://github.com/w1qx"
@@ -445,16 +445,16 @@ export default function Home() {
               building pipelines, containerized workflows, and scalable infra — and
               collaborating closely with teams to ship faster, safer.
             </h2>
-            <div className="grid grid-cols-2 gap-8 xl:grid-cols-3">
+            <div className="grid w-full grid-cols-1 gap-12 sm:grid-cols-2 xl:grid-cols-3">
               {aboutStats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="flex flex-col items-center text-center xl:items-start xl:text-start"
+                  className="flex flex-col items-center text-center transform transition-all duration-300 hover:scale-105"
                 >
-                  <span className="clash-grotesk text-gradient text-4xl font-semibold tracking-tight xl:text-6xl">
+                  <span className="clash-grotesk text-gradient text-5xl font-bold tracking-tight xl:text-7xl">
                     {stat.value}
                   </span>
-                  <span className="tracking-tight text-muted-foreground xl:text-lg">
+                  <span className="mt-2 text-base tracking-tight text-muted-foreground xl:text-xl">
                     {stat.label}
                   </span>
                 </div>

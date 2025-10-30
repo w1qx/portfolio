@@ -1,10 +1,9 @@
-
 /* hero */
 .intro {
     @apply flex flex-col items-start space-y-4 w-full;
 }
 .pill {
-    @apply transition border border-input bg-background flex items-center text-xs px-2.5 py-1.5 rounded-full hover:-translate-y-1 hover:bg-primary hover:text-primary-foreground duration-300;
+    @apply transition border border-input bg-background flex items-center text-base font-medium px-4 py-2.5 rounded-full hover:-translate-y-1 hover:bg-primary hover:text-primary-foreground duration-300;
 }
 .intro h1 {
     @apply pt-2 leading-tight;

@@ -37,11 +37,11 @@ const variants = {
 };
 
 const navLinks = [
-  { href: "#home", text: "Home" },
-  { href: "#about", text: "About" },
-  { href: "#projects", text: "Projects" },
-  { href: "#services", text: "Services" },
-  { href: "#contact", text: "Contact" },
+  { href: "#home", text: "HOME" },
+  { href: "#about", text: "ABOUT" },
+  { href: "#projects", text: "PROJECTS" },
+  { href: "#services", text: "SERVICES" },
+  { href: "#contact", text: "CONTACT" },
 ];
 
 function handleClick(e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) {
@@ -175,7 +175,7 @@ export default function Container(props: ContainerProps) {
               href={link.href}
               text={link.text}
               i={i}
-              className="text-3xl font-bold hover:text-primary transition-all duration-300 hover:scale-105"
+              className="text-4xl font-extrabold hover:text-primary transition-all duration-300 hover:scale-110 tracking-tight"
             />
           ))}
         </ul>
@@ -212,7 +212,7 @@ export default function Container(props: ContainerProps) {
                         href={link.href}
                         text={link.text}
                         i={i}
-                        className="text-3xl font-medium hover:text-primary transition-colors duration-300"
+                        className="text-4xl font-bold hover:text-primary transition-all duration-300 transform hover:scale-105 tracking-tight"
                       />
                     </button>
                   ))}
